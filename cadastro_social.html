@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro • Re-Social</title>
+  <style>
+    :root {
+      --artifact-background: var(--theme-background, #ffffff);
+      --artifact-background-light: var(--theme-background-light, #f6f6f6);
+      --artifact-background-mid: var(--theme-background-mid, #f0f0f0);
+      --artifact-border-light: var(--theme-border-light, #e5e5e5);
+      --artifact-border-dark: var(--theme-border-dark, #cccccc);
+      --artifact-primary-brand: var(--theme-primary-brand, #343ced);
+      --artifact-primary-highlight: var(--theme-primary-highlight, #1b1b1b);
+      --artifact-primary-hover: var(--theme-primary-hover, #404040);
+      --artifact-selected: var(--theme-selected, #e8e8e8);
+      --artifact-text-primary: var(--theme-text-primary, #1b1b1b);
+      --artifact-text-secondary: var(--theme-text-secondary, #727272);
+      --ok: #1d7a43;
+      --warn: #b45309;
+      --error: #b42318;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(169,224,255,.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(241,183,255,.18), transparent 24%),
+        linear-gradient(180deg, var(--artifact-background-light), var(--artifact-background));
+      color: var(--artifact-text-primary);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .hero, .form-shell {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 28px;
+      position: sticky;
+      top: 24px;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--artifact-background);
+      border: 1px solid var(--artifact-border-light);
+      color: var(--artifact-text-secondary);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 3vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--artifact-text-secondary);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .feature-grid {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--artifact-background);
+      border: 1px solid var(--artifact-border-light);
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: var(--artifact-background-light);
+    }
+    .feature strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .feature span {
+      color: var(--artifact-text-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .form-shell { padding: 20px; }
+    .header-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .header-row h2 { margin: 0; font-size: 1.2rem; }
+    .subtext { color: var(--artifact-text-secondary); font-size: 14px; margin-top: 4px; }
+    form { display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .field, .section-card {
+      background: var(--artifact-background);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .field label, .group-title { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+    input[type="text"], input[type="email"], input[type="date"], input[type="time"], input[type="password"], textarea, select {
+      width: 100%;
+      border: 1px solid var(--artifact-border-dark);
+      background: var(--artifact-background);
+      color: var(--artifact-text-primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font: inherit;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--artifact-primary-brand);
+      box-shadow: 0 0 0 4px rgba(52,60,237,.08);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .hint { margin-top: 8px; color: var(--artifact-text-secondary); font-size: 12px; line-height: 1.4; }
+    .status { margin-top: 8px; font-size: 12px; min-height: 18px; }
+    .status.ok { color: var(--ok); }
+    .status.warn { color: var(--warn); }
+    .status.error { color: var(--error); }
+    .option-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .option { position: relative; }
+    .option input { position: absolute; opacity: 0; pointer-events: none; }
+    .option span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--artifact-border-dark);
+      border-radius: 999px;
+      background: var(--artifact-background);
+      cursor: pointer;
+      transition: all .18s ease;
+      user-select: none;
+      font-size: 14px;
+    }
+    .option input:checked + span {
+      border-color: var(--artifact-primary-brand);
+      background: var(--artifact-selected);
+      transform: translateY(-1px);
+    }
+    .choice-note { margin-top: 10px; font-size: 12px; color: var(--artifact-text-secondary); }
+    .hidden { display: none !important; }
+    .photo-upload {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .photo-preview {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid var(--artifact-border-dark);
+      background: var(--artifact-background-light);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      flex-wrap: wrap;
+    }
+    .submit {
+      border: none;
+      border-radius: 16px;
+      background: var(--artifact-primary-brand);
+      color: #fff;
+      padding: 14px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 180px;
+    }
+    .submit:disabled { opacity: .65; cursor: not-allowed; }
+    .message-box {
+      flex: 1;
+      min-width: 260px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--artifact-background-light);
+      border: 1px solid var(--artifact-border-light);
+      color: var(--artifact-text-secondary);
+      font-size: 14px;
+    }
+    .message-box.success { color: var(--ok); border-color: rgba(29,122,67,.25); background: rgba(29,122,67,.06); }
+    .message-box.error { color: var(--error); border-color: rgba(180,35,24,.22); background: rgba(180,35,24,.06); }
+    .message-box.info { color: var(--artifact-text-secondary); }
+    @media screen and (max-width: 960px) { .container { grid-template-columns: 1fr; } .hero { position: static; } }
+    @media screen and (max-width: 640px) {
+      body { padding: 14px; }
+      .hero, .form-shell { border-radius: 22px; }
+      .grid, .grid-3, .photo-upload { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .submit, .message-box, .photo-preview { width: 100%; }
+      .photo-preview { max-width: 220px; height: 220px; }
+    }
+    @media print {
+      body { margin: 0; padding: 0.4in 0.6in; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .container, .dashboard, .shell, main { max-width: 100% !important; width: 100% !important; }
+      section, [class*="section"], .header { break-inside: avoid; margin-bottom: 20px !important; }
+      [class*="card"], [class*="Card"], .field, .section-card, .hero, .form-shell { break-inside: avoid; padding: 18px !important; box-shadow: none !important; border: 1px solid rgba(0,0,0,0.08); }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      button, [role="button"], .interactive-only { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Cadastro inicial • Web + mobile</div>
+      <h1>Seu perfil completo começa aqui.</h1>
+      <p>A foto de perfil agora é opcional, mas continua com preview e suporte de persistência no MongoDB quando enviada.</p>
+      <div class="feature-grid">
+        <div class="feature"><div class="icon">✓</div><div><strong>Username único</strong><span>Validação em tempo real antes do envio do cadastro.</span></div></div>
+        <div class="feature"><div class="icon">◉</div><div><strong>Foto no perfil</strong><span>Upload com preview imediato quando a pessoa quiser adicionar uma foto.</span></div></div>
+        <div class="feature"><div class="icon">→</div><div><strong>Fluxo contínuo</strong><span>Depois do cadastro, a pessoa é enviada para o login automaticamente.</span></div></div>
+      </div>
+    </section>
+
+    <section class="form-shell">
+      <div class="header-row">
+        <div>
+          <h2>Crie sua conta</h2>
+          <div class="subtext">Preencha os dados abaixo para cadastrar seu perfil no Re-Social.</div>
+        </div>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="photoFile">Foto do perfil</label>
+          <div class="photo-upload">
+            <img id="photoPreview" class="photo-preview" alt="Pré-visualização da foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='36' fill='%23f0f0f0'/%3E%3Ccircle cx='160' cy='122' r='54' fill='%23d7d7d7'/%3E%3Cpath d='M72 274c19-44 58-70 88-70s69 26 88 70' fill='%23d7d7d7'/%3E%3C/svg%3E" />
+            <div>
+              <input id="photoFile" name="photoFile" type="file" accept="image/png,image/jpeg,image/webp" />
+              <div class="hint">Envie PNG, JPG ou WEBP.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field"><label for="firstName">Nome</label><input id="firstName" name="firstName" type="text" maxlength="80" required /></div>
+          <div class="field"><label for="lastName">Sobrenome</label><input id="lastName" name="lastName" type="text" maxlength="80" required /></div>
+        </div>
+
+        <div class="section-card">
+          <div class="group-title">Gênero</div>
+          <div class="option-group" data-exclusive="gender">
+            <label class="option"><input type="checkbox" name="gender" value="masculino" /><span>Masculino</span></label>
+            <label class="option"><input type="checkbox" name="gender" value="feminino" /><span>Feminino</span></label>
+            <label class="option"><input type="checkbox" name="gender" value="agenero" /><span>Agênero</span></label>
+            <label class="option"><input type="checkbox" name="gender" value="outro" /><span>Outro</span></label>
+          </div>
+          <div class="choice-note">Seleção única.</div>
+        </div>
+
+        <div class="grid">
+          <div class="field"><label for="birthDate">Data de nascimento</label><input id="birthDate" name="birthDate" type="date" required /></div>
+          <div class="field">
+            <label for="sexualOrientation">Orientação sexual</label>
+            <select id="sexualOrientation" name="sexualOrientation" required>
+              <option value="">Selecione</option>
+              <option value="heterossexual">Heterossexual</option>
+              <option value="homossexual">Homossexual</option>
+              <option value="bissexual">Bissexual</option>
+              <option value="assexual">Assexual</option>
+              <option value="demissexual">Demissexual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label for="city">Cidade</label><input id="city" name="city" type="text" maxlength="120" required /></div>
+          <div class="field"><label for="state">Estado</label><input id="state" name="state" type="text" maxlength="120" required /></div>
+          <div class="field"><label for="country">País</label><input id="country" name="country" type="text" maxlength="120" required /></div>
+        </div>
+
+        <div class="grid">
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="254" required /></div>
+          <div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" minlength="8" maxlength="72" required /><div class="hint">Mínimo de 8 caracteres.</div></div>
+        </div>
+
+        <div class="grid">
+          <div class="field"><label for="passwordConfirmation">Confirmação de senha</label><input id="passwordConfirmation" name="passwordConfirmation" type="password" minlength="8" maxlength="72" required /></div>
+          <div class="field"><label for="emailConfirmation">Confirmação de e-mail</label><input id="emailConfirmation" name="emailConfirmation" type="email" maxlength="254" required /></div>
+        </div>
+
+        <div class="field">
+          <label for="username">Nome de usuário</label>
+          <input id="username" name="username" type="text" maxlength="30" pattern="^[a-zA-Z0-9]+$" required />
+          <div class="hint">Use apenas letras e números.</div>
+          <div id="usernameStatus" class="status"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="group-title">Em busca de:</div>
+          <div class="option-group">
+            <label class="option"><input type="checkbox" name="seeking" value="amigos" /><span>Amigos</span></label>
+            <label class="option"><input type="checkbox" name="seeking" value="roomates" /><span>Roomates</span></label>
+            <label class="option"><input type="checkbox" name="seeking" value="romance" /><span>Romance</span></label>
+            <label class="option"><input type="checkbox" name="seeking" value="networking" /><span>Networking</span></label>
+          </div>
+          <div class="choice-note">Seleção múltipla permitida.</div>
+        </div>
+
+        <div class="grid">
+          <div class="field"><label for="hobbies">Liste seus principais hobbies</label><textarea id="hobbies" name="hobbies" maxlength="240" required></textarea><div class="hint"><span id="hobbiesCount">0</span>/240 caracteres</div></div>
+          <div class="field"><label for="professionInterests">Fale sobre sua profissão e seus interesses na área</label><textarea id="professionInterests" name="professionInterests" maxlength="240" required></textarea><div class="hint"><span id="professionCount">0</span>/240 caracteres</div></div>
+        </div>
+
+        <div class="section-card">
+          <div class="group-title">Você quer um match astral?</div>
+          <div class="option-group" data-exclusive="astrologyMatch">
+            <label class="option"><input type="checkbox" name="astrologyMatch" value="sim" /><span>Sim</span></label>
+            <label class="option"><input type="checkbox" name="astrologyMatch" value="nao" /><span>Não</span></label>
+          </div>
+        </div>
+
+        <div id="astrologyFields" class="grid hidden">
+          <div class="field"><label for="birthTime">Hora de nascimento</label><input id="birthTime" name="birthTime" type="time" /><div class="hint">Formato HH:mm</div></div>
+          <div class="field"><label for="birthPlace">Local de nascimento</label><input id="birthPlace" name="birthPlace" type="text" maxlength="180" placeholder="Cidade, UF, País" /></div>
+        </div>
+
+        <div class="section-card">
+          <div class="group-title">Match numerológico?</div>
+          <div class="option-group" data-exclusive="numerologyMatch">
+            <label class="option"><input type="checkbox" name="numerologyMatch" value="sim" /><span>Sim</span></label>
+            <label class="option"><input type="checkbox" name="numerologyMatch" value="nao" /><span>Não</span></label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="submit" id="submitButton" type="submit">Cadastrar</button>
+          <div id="formMessage" class="message-box info">Pronto para receber o cadastro.</div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:3000/api';
+    const form = document.getElementById('signupForm');
+    const usernameInput = document.getElementById('username');
+    const usernameStatus = document.getElementById('usernameStatus');
+    const submitButton = document.getElementById('submitButton');
+    const formMessage = document.getElementById('formMessage');
+    const astrologyFields = document.getElementById('astrologyFields');
+    const birthTime = document.getElementById('birthTime');
+    const birthPlace = document.getElementById('birthPlace');
+    const hobbies = document.getElementById('hobbies');
+    const professionInterests = document.getElementById('professionInterests');
+    const hobbiesCount = document.getElementById('hobbiesCount');
+    const professionCount = document.getElementById('professionCount');
+    const photoFile = document.getElementById('photoFile');
+    const photoPreview = document.getElementById('photoPreview');
+
+    let usernameAvailable = false;
+    let usernameTimer;
+    let photoPayload = null;
+
+    function setMessage(message, type = 'info') {
+      formMessage.textContent = message;
+      formMessage.className = `message-box ${type}`;
+    }
+
+    function updateCounter(input, counter) {
+      counter.textContent = input.value.length;
+    }
+
+    function wireExclusiveCheckboxGroups() {
+      document.querySelectorAll('[data-exclusive]').forEach(group => {
+        const inputs = [...group.querySelectorAll('input[type="checkbox"]')];
+        inputs.forEach(input => {
+          input.addEventListener('change', () => {
+            if (input.checked) inputs.forEach(other => { if (other !== input) other.checked = false; });
+            toggleAstrologyFields();
+          });
+        });
+      });
+    }
+
+    function getSingleCheckboxValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    function getMultiCheckboxValues(name) {
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+    }
+
+    function toggleAstrologyFields() {
+      const enabled = getSingleCheckboxValue('astrologyMatch') === 'sim';
+      astrologyFields.classList.toggle('hidden', !enabled);
+      birthTime.required = enabled;
+      birthPlace.required = enabled;
+      if (!enabled) {
+        birthTime.value = '';
+        birthPlace.value = '';
+      }
+    }
+
+    function readPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          dataUrl: reader.result,
+          mimeType: file.type,
+          originalName: file.name,
+        });
+        reader.onerror = () => reject(new Error('Não foi possível ler a foto selecionada.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoFile.addEventListener('change', async () => {
+      const file = photoFile.files?.[0];
+      if (!file) {
+        photoPayload = null;
+        return;
+      }
+      try {
+        photoPayload = await readPhoto(file);
+        photoPreview.src = photoPayload.dataUrl;
+      } catch (error) {
+        photoPayload = null;
+        setMessage(error.message, 'error');
+      }
+    });
+
+    async function checkUsernameAvailability() {
+      const username = usernameInput.value.trim();
+      usernameAvailable = false;
+      if (!username) { usernameStatus.textContent = ''; usernameStatus.className = 'status'; return; }
+      if (!/^[a-zA-Z0-9]+$/.test(username)) {
+        usernameStatus.textContent = 'Use apenas letras e números.';
+        usernameStatus.className = 'status error';
+        return;
+      }
+      usernameStatus.textContent = 'Verificando disponibilidade...';
+      usernameStatus.className = 'status warn';
+      try {
+        const response = await fetch(`${API_BASE_URL}/users/check-username?username=${encodeURIComponent(username)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Falha ao validar o nome de usuário.');
+        usernameAvailable = Boolean(data.available);
+        usernameStatus.textContent = usernameAvailable ? 'Nome de usuário disponível.' : 'Este nome de usuário já está em uso.';
+        usernameStatus.className = `status ${usernameAvailable ? 'ok' : 'error'}`;
+      } catch (error) {
+        usernameStatus.textContent = error.message;
+        usernameStatus.className = 'status error';
+      }
+    }
+
+    async function normalizePayload() {
+      return {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        gender: getSingleCheckboxValue('gender'),
+        birthDate: document.getElementById('birthDate').value,
+        sexualOrientation: document.getElementById('sexualOrientation').value,
+        location: {
+          city: document.getElementById('city').value.trim(),
+          state: document.getElementById('state').value.trim(),
+          country: document.getElementById('country').value.trim()
+        },
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        passwordConfirmation: document.getElementById('passwordConfirmation').value,
+        emailConfirmation: document.getElementById('emailConfirmation').value.trim(),
+        username: usernameInput.value.trim(),
+        photo: photoPayload,
+        seeking: getMultiCheckboxValues('seeking'),
+        hobbies: hobbies.value.trim(),
+        professionInterests: professionInterests.value.trim(),
+        astrologyMatch: {
+          enabled: getSingleCheckboxValue('astrologyMatch') === 'sim',
+          birthTime: birthTime.value || null,
+          birthPlace: birthPlace.value.trim() || null
+        },
+        numerologyMatch: getSingleCheckboxValue('numerologyMatch') === 'sim'
+      };
+    }
+
+    function validateBeforeSubmit(payload) {
+      if (!payload.gender) return 'Selecione um gênero.';
+      if (!payload.email || payload.email !== payload.emailConfirmation) return 'Os e-mails informados não conferem.';
+      if (!payload.password || payload.password.length < 8) return 'A senha deve ter pelo menos 8 caracteres.';
+      if (payload.password !== payload.passwordConfirmation) return 'As senhas informadas não conferem.';
+      if (!payload.username || !/^[a-zA-Z0-9]+$/.test(payload.username)) return 'O nome de usuário deve conter somente letras e números.';
+      if (!usernameAvailable) return 'Valide um nome de usuário disponível antes de cadastrar.';
+      if (!payload.seeking.length) return 'Selecione pelo menos uma opção em “Em busca de:”.';
+      if (payload.astrologyMatch.enabled && (!payload.astrologyMatch.birthTime || !payload.astrologyMatch.birthPlace)) return 'Informe a hora e o local de nascimento para o match astral.';
+      if (!getSingleCheckboxValue('numerologyMatch')) return 'Selecione “sim” ou “não” para match numerológico.';
+      if (!getSingleCheckboxValue('astrologyMatch')) return 'Selecione “sim” ou “não” para match astral.';
+      return '';
+    }
+
+    usernameInput.addEventListener('input', () => {
+      clearTimeout(usernameTimer);
+      usernameAvailable = false;
+      usernameTimer = setTimeout(checkUsernameAvailability, 450);
+    });
+    hobbies.addEventListener('input', () => updateCounter(hobbies, hobbiesCount));
+    professionInterests.addEventListener('input', () => updateCounter(professionInterests, professionCount));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = await normalizePayload();
+      const errorMessage = validateBeforeSubmit(payload);
+      if (errorMessage) { setMessage(errorMessage, 'error'); return; }
+
+      submitButton.disabled = true;
+      setMessage('Enviando cadastro...', 'info');
+      try {
+        const response = await fetch(`${API_BASE_URL}/users/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Não foi possível concluir o cadastro.');
+        setMessage('Cadastro realizado com sucesso. Redirecionando para o login...', 'success');
+        form.reset();
+        photoPayload = null;
+        usernameAvailable = false;
+        usernameStatus.textContent = '';
+        usernameStatus.className = 'status';
+        photoPreview.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='36' fill='%23f0f0f0'/%3E%3Ccircle cx='160' cy='122' r='54' fill='%23d7d7d7'/%3E%3Cpath d='M72 274c19-44 58-70 88-70s69 26 88 70' fill='%23d7d7d7'/%3E%3C/svg%3E";
+        updateCounter(hobbies, hobbiesCount);
+        updateCounter(professionInterests, professionCount);
+        toggleAstrologyFields();
+        setTimeout(() => { window.location.href = './login_resocial.html'; }, 900);
+      } catch (error) {
+        setMessage(error.message, 'error');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    wireExclusiveCheckboxGroups();
+    toggleAstrologyFields();
+    updateCounter(hobbies, hobbiesCount);
+    updateCounter(professionInterests, professionCount);
+  </script>
+
+  <script>
+    if (window.GleanBridge && typeof window.GleanBridge.postMessage === 'function' && typeof window.GleanBridge.onMessage === 'function') {
+      window.GleanBridge.postMessage({ actionId: 'export-pdf', type: 'glean-add-menu', metadata: { label: 'Export as PDF', icon: 'export' } });
+      window.GleanBridge.onMessage('action', function(data) { if (data.actionId === 'export-pdf') window.print(); });
+    }
+    function prepareChartsForPrint() {}
+    function cleanUpAfterPrint() {}
+    window.addEventListener('beforeprint', prepareChartsForPrint);
+    window.addEventListener('afterprint', cleanUpAfterPrint);
+  </script>
+</body>
+</html>

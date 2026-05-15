@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re-Social • Login</title>
+  <style>
+    :root {
+      --artifact-background: var(--theme-background, #ffffff);
+      --artifact-background-light: var(--theme-background-light, #f6f6f6);
+      --artifact-border-light: var(--theme-border-light, #e5e5e5);
+      --artifact-border-dark: var(--theme-border-dark, #cccccc);
+      --artifact-primary-brand: var(--theme-primary-brand, #343ced);
+      --artifact-text-primary: var(--theme-text-primary, #1b1b1b);
+      --artifact-text-secondary: var(--theme-text-secondary, #727272);
+      --ok: #1d7a43;
+      --error: #b42318;
+      --shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(169,224,255,.22), transparent 24%), radial-gradient(circle at bottom right, rgba(241,183,255,.18), transparent 28%), linear-gradient(180deg, var(--artifact-background-light), var(--artifact-background));
+      color: var(--artifact-text-primary);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .shell { width: min(100%, 1020px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; align-items: stretch; }
+    .brand, .card { background: rgba(255,255,255,0.74); backdrop-filter: blur(14px); border: 1px solid var(--artifact-border-light); border-radius: 28px; box-shadow: var(--shadow); }
+    .brand { padding: 32px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: var(--artifact-background); border: 1px solid var(--artifact-border-light); font-weight: 700; margin-bottom: 22px; }
+    .logo-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, rgba(169,224,255,.65), rgba(241,183,255,.55)); }
+    h1 { margin: 0 0 12px; font-size: clamp(2.1rem, 3vw, 3.6rem); line-height: 1.02; letter-spacing: -0.05em; }
+    .brand p { margin: 0; color: var(--artifact-text-secondary); line-height: 1.65; max-width: 40ch; }
+    .card { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { font-size: 13px; color: var(--artifact-text-secondary); margin-bottom: 8px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: -0.03em; }
+    .card p { margin: 0 0 22px; color: var(--artifact-text-secondary); line-height: 1.55; font-size: 14px; }
+    form { display: grid; gap: 16px; }
+    .field { background: var(--artifact-background); border: 1px solid var(--artifact-border-light); border-radius: 18px; padding: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+    input { width: 100%; border: 1px solid var(--artifact-border-dark); background: var(--artifact-background); color: var(--artifact-text-primary); border-radius: 14px; padding: 12px 14px; font: inherit; outline: none; }
+    .hint { margin-top: 8px; color: var(--artifact-text-secondary); font-size: 12px; line-height: 1.4; }
+    .helper-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+    .forgot-link { border: none; background: transparent; color: var(--artifact-primary-brand); cursor: pointer; padding: 0; font: inherit; font-size: 14px; font-weight: 600; }
+    .forgot-link:hover { text-decoration: underline; }
+    .submit { border: none; border-radius: 16px; background: var(--artifact-primary-brand); color: #fff; padding: 14px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    .secondary-link { display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--artifact-border-dark); background: var(--artifact-background); color: var(--artifact-text-primary); border-radius: 16px; padding: 14px 18px; font: inherit; font-weight: 700; text-decoration: none; }
+    .actions { display: grid; gap: 12px; }
+    .message-box { min-height: 52px; border-radius: 16px; border: 1px solid var(--artifact-border-light); background: var(--artifact-background-light); color: var(--artifact-text-secondary); padding: 14px; font-size: 14px; line-height: 1.5; }
+    .message-box.success { color: var(--ok); border-color: rgba(29,122,67,.25); background: rgba(29,122,67,.06); }
+    .message-box.error { color: var(--error); border-color: rgba(180,35,24,.2); background: rgba(180,35,24,.06); }
+    @media screen and (max-width: 920px) { .shell { grid-template-columns: 1fr; } }
+    @media screen and (max-width: 640px) { body { padding: 14px; } .brand, .card { border-radius: 22px; padding: 20px; } }
+    @media print { body { margin: 0; padding: 0.4in 0.6in; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; } *, *::before, *::after { animation: none !important; transition: none !important; } button, [role="button"], .interactive-only { display: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand">
+      <div class="logo"><span class="logo-mark">R</span> Re-Social</div>
+      <h1>Volte para a sua rede de conexões.</h1>
+      <p>Entre com seu e-mail e senha para continuar no Re-Social. Após autenticar, você será levado para a página de início.</p>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">Re-Social</div>
+      <h2>Entrar</h2>
+      <p>Use seu e-mail cadastrado para acessar sua conta.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Login</label>
+          <input id="loginEmail" name="loginEmail" type="email" maxlength="254" placeholder="voce@email.com" required />
+          <div class="hint">Informe um e-mail válido.</div>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <input id="loginPassword" name="loginPassword" type="password" maxlength="18" required />
+          <div class="helper-row">
+            <div class="hint">Máximo de 18 caracteres.</div>
+            <button type="button" class="forgot-link" id="forgotPasswordBtn">Esqueci minha senha</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="submit" type="submit">Entrar</button>
+          <a class="secondary-link" href="./cadastro_social.html">Cadastro</a>
+        </div>
+        <div id="loginMessage" class="message-box">Digite seu e-mail e sua senha para continuar.</div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:3000/api';
+    const form = document.getElementById('loginForm');
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const loginMessage = document.getElementById('loginMessage');
+
+    function getStoredAuth() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('resocialAuth') || 'null');
+        return parsed && parsed.userId ? parsed : null;
+      } catch (error) {
+        localStorage.removeItem('resocialAuth');
+        return null;
+      }
+    }
+
+    const existingAuth = getStoredAuth();
+    if (existingAuth?.userId) {
+      window.location.replace('./inicio_resocial.html');
+    }
+
+    function setMessage(message, type = '') {
+      loginMessage.textContent = message;
+      loginMessage.className = `message-box ${type}`.trim();
+    }
+
+    forgotPasswordBtn.addEventListener('click', () => {
+      setMessage('Caso o e-mail digitado conste em nossa base, te enviaremos um link para redefinição de senha.', 'success');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      if (!email) return setMessage('Informe seu e-mail.', 'error');
+      if (!loginEmail.checkValidity()) return setMessage('Digite um e-mail em formato válido.', 'error');
+      if (!password) return setMessage('Informe sua senha.', 'error');
+      if (password.length > 18) return setMessage('A senha deve ter no máximo 18 caracteres.', 'error');
+      setMessage('Validando login...', '');
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Não foi possível entrar.');
+        localStorage.setItem('resocialAuth', JSON.stringify({ userId: data.userId, email: data.email }));
+        setMessage('Login realizado com sucesso. Redirecionando...', 'success');
+        setTimeout(() => { window.location.href = './inicio_resocial.html'; }, 700);
+      } catch (error) {
+        setMessage(error.message, 'error');
+      }
+    });
+  </script>
+
+  <script>
+    if (window.GleanBridge && typeof window.GleanBridge.postMessage === 'function' && typeof window.GleanBridge.onMessage === 'function') {
+      window.GleanBridge.postMessage({ actionId: 'export-pdf', type: 'glean-add-menu', metadata: { label: 'Export as PDF', icon: 'export' } });
+      window.GleanBridge.onMessage('action', function(data) { if (data.actionId === 'export-pdf') window.print(); });
+    }
+    function prepareChartsForPrint() {}
+    function cleanUpAfterPrint() {}
+    window.addEventListener('beforeprint', prepareChartsForPrint);
+    window.addEventListener('afterprint', cleanUpAfterPrint);
+  </script>
+</body>
+</html>
