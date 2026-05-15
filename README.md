@@ -211,3 +211,4 @@ E então abra:
 
 ## Observação de produção
 Para MVP, a foto foi persistida em MongoDB como `dataUrl`. Em produção, o ideal é salvar a mídia em object storage e guardar no MongoDB apenas a URL e metadados.
+# 3social
